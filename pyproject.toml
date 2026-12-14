@@ -1,0 +1,22 @@
+[project]
+name = "ppo-noise"
+version = "0.1.0"
+description = "Shape of the minibatch gradient noise of PPO"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # same versions as the CleanRL lock (uv.lock of vwxyzjn/cleanrl)
+    "gymnasium[mujoco]==0.29.1",
+    "mujoco==2.3.3",
+    "numpy==1.24.4",
+    "torch==2.4.1",
+    "tyro==0.5.10",
+    "tensorboard==2.11.2",
+    "protobuf==3.20.3",
+    "setuptools==67.7.2",
+    # analysis
+    "scipy",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false
