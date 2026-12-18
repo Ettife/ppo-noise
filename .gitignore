@@ -4,4 +4,5 @@ videos/
 __pycache__/
 *.log
 .venv/
-results/
+results/*
+!results/fits.csv

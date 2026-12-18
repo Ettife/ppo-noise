@@ -1,4 +1,4 @@
-"""Correctness checks of ppo_utils against the reference implementations (gymnasium, CleanRL, autograd).
+"""Correctness checks of ppo_utils (against gymnasium, CleanRL, autograd) and of the stable fit of stats.py.
 
     python tests.py
 """
@@ -64,6 +64,19 @@ def test_scores_match_agent_and_autograd():
     g_ref = torch.cat([g.flatten() for g in g_ref])
     assert score.shape == (64, g_ref.numel())
     assert torch.allclose((adv[:, None] * score).mean(0), g_ref, atol=1e-5)
+
+
+def test_stable_ml_recovers_known_parameters():
+    """fit_stable (Nolan's density, tabulated) on samples of known stable laws, same size as xi_64 (5000)."""
+    from scipy.stats import levy_stable
+
+    import stats
+    levy_stable.parameterization = "S0"
+    for a, b in ((1.5, 0.0), (1.8, 0.5), (2.0, 0.0)):
+        x = levy_stable.rvs(a, b, loc=0.3, scale=2.0, size=5000, random_state=1)
+        f = stats.fit_stable(x)
+        assert abs(f["alpha"] - a) < 0.08 and abs(f["beta"] - b) < 0.3 * (a < 2) + 1.0 * (a == 2), (a, b, f)
+        assert abs(f["gamma"] / 2.0 - 1) < 0.08, (a, b, f)
 
 
 if __name__ == "__main__":
